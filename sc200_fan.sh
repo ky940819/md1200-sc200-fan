@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Serialize all access to /dev/ttyS0 across boot, stop, and watchdog runs
+exec 9>/var/lock/sc200_fan.lock
+flock -w 30 9 || { echo "Error: Timed out waiting for serial lock." >&2; exit 1; }
+
 DEV="/dev/ttyS0"
 TARGET_SPEED=20
 MAX_TEMP_THRESHOLD=45
@@ -149,11 +153,10 @@ apply_quiet_speed() {
     fi
     check_device
     stty -F "$DEV" 38400 raw clocal -crtscts -echoe -echok -echoctl -echoke
-    echo -e -n "set_speed ${TARGET_SPEED}\r" > "$DEV"
-    sleep 2
-    echo -e -n "set_speed ${TARGET_SPEED}\r" > "$DEV"
-    sleep 2
-    echo -e -n "set_speed ${TARGET_SPEED}\r" > "$DEV"
+    for i in 1 2 3; do
+        echo -e -n "set_speed ${TARGET_SPEED}\r" > "$DEV"
+        sleep 1.5
+    done
 }
 
 while [ $# -gt 0 ]; do
