@@ -1,0 +1,7 @@
+[Unit]
+Description=Check SC200 fan speed and temperature
+After=sc200.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/sc200_fan.sh
