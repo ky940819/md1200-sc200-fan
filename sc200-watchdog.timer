@@ -1,0 +1,13 @@
+[Unit]
+Description=Periodically check SC200 fan speed and temperature
+BindsTo=sc200.service
+After=sc200.service
+
+[Timer]
+OnActiveSec=2min
+OnUnitActiveSec=2min
+AccuracySec=5s
+Unit=sc200-watchdog.service
+
+[Install]
+WantedBy=sc200.service
