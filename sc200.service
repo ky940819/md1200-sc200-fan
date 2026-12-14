@@ -5,9 +5,9 @@ After=systemd-user-sessions.service
 [Service]
 Type=oneshot
 ExecStart=/root/sc200_fan.sh
-# Uncomment the two lines below to restore 50% fan speed on service stop / shutdown:
+# Uncomment the line below to restore 50% fan speed on service stop / shutdown:
 # ExecStop=/root/sc200_fan.sh --force --speed 50
-# RemainAfterExit=true
+RemainAfterExit=true
 
 [Install]
 WantedBy=multi-user.target
